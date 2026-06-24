@@ -1,0 +1,70 @@
+<h1>
+
+{{post.title}}
+
+</h1>
+
+
+<img src="{{post.image.url}}" width="400">
+
+
+<p>
+
+{{post.text}}
+
+</p>
+
+
+<hr>
+
+
+<h2>
+نظرات
+</h2>
+
+
+
+{% for c in comments %}
+
+
+
+<h4>
+
+{{c.name}}
+
+</h4>
+
+
+<p>
+
+{{c.text}}
+
+</p>
+
+
+{% endfor %}
+
+
+
+
+<h2>
+ثبت نظر
+</h2>
+
+
+<form method="post">
+
+{% csrf_token %}
+
+
+{{form.as_p}}
+
+
+<button>
+
+ارسال
+
+</button>
+
+
+</form>
